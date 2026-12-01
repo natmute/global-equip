@@ -22,7 +22,10 @@ img{max-width:100%;height:auto}
 nav ul{list-style:none;display:flex;gap:1rem;margin:0;padding:0}
 nav a{text-decoration:none;font-size:.97rem;font-weight:600;padding:.4rem 0;border-bottom:3px solid transparent;white-space:nowrap}
 nav a:hover,nav a[aria-current]{border-color:var(--navy)}
-.menu{display:none;font:600 1rem Lexend,sans-serif;background:var(--navy);color:#fff;border:0;border-radius:4px;padding:.6rem 1rem}
+.menu{display:none;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;padding:0 11px;background:var(--navy);border:0;border-radius:4px;cursor:pointer}
+.menu span{display:block;height:3px;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}
+.menu[aria-expanded=true] span:nth-child(1){transform:translateY(8px) rotate(45deg)}.menu[aria-expanded=true] span:nth-child(2){opacity:0}.menu[aria-expanded=true] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+@media(max-width:1240px){nav ul{gap:.75rem}nav a{font-size:.88rem}.brand img{width:44px}.brand b{font-size:1.1rem}}
 .btn{display:inline-block;font:600 1rem Lexend,sans-serif;background:var(--navy);color:#fff;border:2px solid var(--navy);border-radius:4px;padding:.75rem 1.3rem;text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--deep)}
 .btn.ghost{background:transparent;color:var(--navy)}.btn.ghost:hover{background:var(--mist)}
@@ -94,9 +97,9 @@ footer h2,.fbrand{color:#fff;font-size:1.1rem}footer a{color:#fff}footer ul{list
 .wa button{background:#0F7A4A;color:#fff;border:2px solid #fff;border-radius:99px;padding:.8rem 1.2rem;font:600 .95rem Lexend,sans-serif;box-shadow:0 4px 14px #0005;cursor:pointer}
 #wa-menu{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px #0003;display:grid}
 #wa-menu a{padding:.75rem 1.1rem;font-weight:600}
-@media(max-width:1180px){
-.menu{display:block}.js nav{display:none}.bar{flex-wrap:wrap}nav{width:100%}nav.open{display:block}
-nav ul{flex-direction:column;gap:0;padding-bottom:1rem;max-height:70vh;overflow:auto}nav a{display:block;padding:.6rem 0;border:0}nav a[aria-current]{text-decoration:underline}}
+@media(max-width:1024px){
+.js .menu{display:flex}.js nav{display:none}.bar{flex-wrap:wrap}nav{width:100%}nav.open{display:block}
+nav ul{flex-direction:column;gap:0;padding-bottom:1rem;max-height:70vh;overflow:auto}nav a{display:block;padding:.6rem 0;border:0;font-size:1rem}nav a[aria-current]{text-decoration:underline}}
 @media(max-width:860px){
 .split,.two,.pair,.offer,.feature,.contact,.cols,.rows>div{grid-template-columns:1fr;gap:1.5rem}
 .rows>div{gap:.4rem}.trust ul,.steps{grid-template-columns:1fr 1fr}.grid,.areas{grid-template-columns:1fr}
