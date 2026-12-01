@@ -49,12 +49,20 @@
       const select = form.elements[key], value = params.get(key);
       if (value && [...select.options].some(o => o.value === value)) select.value = value;
     });
-    form.addEventListener('submit', e => {
+    const btn = $('button[type=submit]', form), done = $('#done');
+    const show = html => { done.innerHTML = html; done.hidden = false; };
+    form.addEventListener('submit', async e => {
       e.preventDefault();
-      const lines = $$('[data-label]', form).filter(f => f.value.trim()).map(f => `${f.dataset.label}: ${f.value.trim()}`);
-      const url = `https://wa.me/${form.elements.to.value}?text=${encodeURIComponent('Website enquiry\n' + lines.join('\n'))}`;
-      $('#walink').href = url; $('#done').hidden = false;
-      window.open(url, '_blank', 'noopener');
+      btn.disabled = true; btn.textContent = 'Sending...';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(res.status);
+        form.reset();
+        show('<p>Thank you. Your enquiry has been sent and we will reply within one working day.</p>');
+      } catch {
+        show('<p>Sorry, your enquiry could not be sent. Please try again, or contact us on WhatsApp at <a href="https://wa.me/27790275607" target="_blank" rel="noopener">079 027 5607</a> or <a href="https://wa.me/27848553206" target="_blank" rel="noopener">084 855 3206</a>.</p>');
+      }
+      btn.disabled = false; btn.textContent = 'Send enquiry';
     });
   }
 })();
